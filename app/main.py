@@ -54,6 +54,12 @@ def validate_username(username: str) -> str | None:
 def to_gist(item: dict[str, Any]) -> Gist:
     """Map a GitHub gist payload to the API response model."""
     files = item.get("files") or {}
+    file_map = files if isinstance(files, dict) else {}
+    size = sum(
+        int(file_info.get("size") or 0)
+        for file_info in file_map.values()
+        if isinstance(file_info, dict)
+    )
     return Gist(
         id=str(item.get("id", "")),
         description=item.get("description"),
@@ -61,7 +67,8 @@ def to_gist(item: dict[str, Any]) -> Gist:
         public=bool(item.get("public", True)),
         created_at=item.get("created_at"),
         updated_at=item.get("updated_at"),
-        files=list(files.keys()) if isinstance(files, dict) else [],
+        files=list(file_map.keys()),
+        size=size,
     )
 
 

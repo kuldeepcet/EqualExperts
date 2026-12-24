@@ -13,6 +13,7 @@ class Gist(BaseModel):
     created_at: str | None = None
     updated_at: str | None = None
     files: list[str] = Field(default_factory=list)
+    size: int = 0
 
 
 class ErrorResponse(BaseModel):

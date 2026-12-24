@@ -38,6 +38,7 @@ def test_octocat_returns_gist_list(
     assert body[0]["id"] == "6cad326836d38bd3a7ae"
     assert body[0]["url"] == "https://gist.github.com/octocat/6cad326836d38bd3a7ae"
     assert body[0]["files"] == ["hello_world.rb"]
+    assert body[0]["size"] == 175
     assert route.called
     assert route.calls.last.request.url.params["page"] == "1"
     assert route.calls.last.request.url.params["per_page"] == "30"
@@ -164,3 +165,5 @@ def test_live_octocat_returns_gists(client: TestClient) -> None:
     assert len(body) >= 1
     assert "id" in body[0]
     assert "url" in body[0]
+    assert "files" in body[0]
+    assert "size" in body[0]
